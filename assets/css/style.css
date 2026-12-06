@@ -427,3 +427,6 @@ main{animation:jr-fade .45s ease both}
   .writing-index .featured-body .btn{align-self:stretch;text-align:center}
   .writing-index .elsewhere{flex-direction:column;align-items:flex-start;gap:0}
 }
+/* Medium cards: photos and screenshots fill the frame; text link sits at the foot */
+.writing-index .post-card .cover.is-photo img{object-fit:cover}
+.writing-index .post-card .body .with-tool:last-child{margin-top:auto;padding-top:4px}

@@ -73,15 +73,30 @@ description: One plain piece a week on finding the real problem, customer and co
 {% endif %}
 {% endif %}
 
+{% if site.data.medium.size > 0 %}
 <section class="section" style="padding-top:0">
   <div class="wrap">
-    <p class="elsewhere"><span>Earlier, on Medium:</span>
-      <a href="https://medium.com/@jasonrutterford_91894/product-strategy-using-lean-ux-principles-9ef3f1d9d88c" target="_blank" rel="noopener">Product strategy using lean UX</a>
-      <a href="https://jason-rutterford.medium.com/building-a-strategy-for-colleague-experience-bd329a8470da" target="_blank" rel="noopener">A strategy for colleague experience</a>
-      <a href="https://medium.com/@jasonrutterford_91894/ux-it-two-different-fields-with-the-same-goal-d493fd693e08" target="_blank" rel="noopener">UX and IT: two fields, one goal</a>
-    </p>
+    <div class="list-head">
+      <p class="eyebrow">Earlier, on Medium</p>
+    </div>
+    <ul class="post-list">
+      {% for item in site.data.medium %}
+      <li class="post-card">
+        <a class="cover{% unless item.image %} is-placeholder{% endunless %}" href="{{ item.url }}" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+          {% if item.image %}<img src="{{ item.image | relative_url }}" alt="" loading="lazy">{% else %}<span>Medium</span>{% endif %}
+        </a>
+        <div class="body">
+          {% if item.date or item.image %}<p class="meta">{% if item.date %}<time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%B %Y" }}</time><span class="dot"></span>{% endif %}On Medium</p>{% endif %}
+          <h3><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a></h3>
+          {% if item.summary %}<p class="sub">{{ item.summary }}</p>{% endif %}
+          <p class="with-tool">Read on Medium <span aria-hidden="true">↗</span></p>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
+{% endif %}
 </div>
 <script>
 (function(){var list=document.getElementById('post-list'),row=document.getElementById('more-row'),btn=document.getElementById('show-older');
