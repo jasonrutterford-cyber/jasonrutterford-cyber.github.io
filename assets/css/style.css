@@ -367,3 +367,63 @@ main{animation:jr-fade .45s ease both}
 .post-card .cover img{transition:transform .5s ease}.post-card:hover .cover img{transform:scale(1.03)}
 .btn:hover{transform:translateY(-1px)}
 }
+
+/* ============================================================
+   Writing index: latest piece large, then a grid of every piece.
+   Image (or placeholder), date, headline, one line. 3 / 2 / 1 columns.
+   ============================================================ */
+.writing-index .eyebrow{margin:0 0 16px}
+.writing-index .list-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.writing-index .list-head .eyebrow{margin:0}
+.writing-index .count{margin:0;font-size:14px;color:var(--muted)}
+
+.writing-index .featured{grid-template-columns:1.2fr .8fr;align-items:stretch}
+.writing-index .featured-cover{display:flex;align-items:center}
+.writing-index .featured-cover img,.writing-index .post-card .cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.writing-index .featured-body{padding:32px;gap:14px}
+.writing-index .featured-body h2{margin:0;font-size:clamp(24px,2.5vw,32px);line-height:1.12}
+.writing-index .featured-body h2 a{color:var(--text);text-decoration:none}
+.writing-index .featured-body h2 a:hover{color:var(--accent)}
+.writing-index .featured-sub{margin:0;font-size:17px;color:var(--muted)}
+.writing-index .featured-body .btn{align-self:flex-start;margin-top:6px}
+.writing-index .meta{margin:0;color:var(--muted)}
+.writing-index .meta .dot{background:var(--muted)}
+.writing-index .with-tool{margin:0;font-size:14px;font-weight:600;color:var(--accent)}
+
+.writing-index .post-list{grid-template-columns:repeat(3,1fr);gap:20px}
+.writing-index .post-card{position:relative}
+.writing-index .post-card .cover{display:block}
+.writing-index .post-card .body{padding:20px;gap:10px}
+.writing-index .post-card h3{font-size:20px;line-height:1.2}
+.writing-index .post-card h3 a{color:var(--text)}
+.writing-index .post-card h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.writing-index .post-card:hover h3 a{color:var(--accent)}
+.writing-index .post-card .sub{font-size:15.5px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.writing-index .post-list.is-collapsed .is-older{display:none}
+.writing-index .more-row{margin:28px 0 0;text-align:center}
+.writing-index .more-row .btn{cursor:pointer;font-family:inherit}
+
+/* placeholder for a piece with no cover image */
+.writing-index .post-card .cover.is-placeholder,.writing-index .featured-cover.is-placeholder{
+  aspect-ratio:16/9;display:flex;align-items:flex-end;justify-content:flex-start;padding:16px 20px;text-decoration:none;
+  background:var(--surface);
+  background-image:radial-gradient(90% 120% at 0% 0%,rgba(79,125,255,.28),transparent 62%),repeating-linear-gradient(135deg,transparent 0 14px,var(--line) 14px 15px);
+  color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+.writing-index .elsewhere{margin:0;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;font-size:15px;color:var(--muted)}
+.writing-index .elsewhere a{padding:10px 0;color:var(--text)}
+.writing-index .elsewhere a:hover{color:var(--accent)}
+
+@media (max-width:980px){
+  .writing-index .post-list{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .writing-index .featured{grid-template-columns:1fr}
+  .writing-index .featured-body{padding:24px 20px}
+}
+@media (max-width:640px){
+  .writing-index .post-list{grid-template-columns:1fr;gap:16px}
+  .writing-index .post-card .sub{-webkit-line-clamp:2}
+  .writing-index .featured-body .btn{align-self:stretch;text-align:center}
+  .writing-index .elsewhere{flex-direction:column;align-items:flex-start;gap:0}
+}
