@@ -346,7 +346,7 @@ html.t-dark .ico-moon,html.t-light .ico-sun{display:none}
 /* buttons and chips */
 .btn{border:1px solid var(--line);background:var(--surface);color:var(--text);font-weight:700;font-size:15px;box-shadow:none}
 .btn:hover{transform:none;box-shadow:none;color:var(--accent)}
-.btn.primary,.btn.primary:hover{background:#4F7DFF;color:#0B0D12;border-color:transparent;box-shadow:none}
+.btn.primary,.btn.primary:hover{background:#3D68F0;color:#FFFFFF;border-color:transparent;box-shadow:none}
 .tile,.tile.green,.tile.blue,.tile.purple,.tool-feature-body .tile,.tool-callout .tile{background:none;color:var(--accent);border:1px solid var(--line);box-shadow:none;transform:none;border-radius:999px;font-size:13px;font-weight:700;padding:4px 12px}
 .contact-list .ico,.contact-list .ico.g,.contact-list .ico.p{background:#4F7DFF;border:0;color:#0B0D12}
 .article-body code{background:var(--surface)}
